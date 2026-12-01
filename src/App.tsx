@@ -12,8 +12,10 @@ import {
   Star,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { AdSlot } from './components/AdSlot';
-import { EditorialAndAffiliateSection } from './components/EditorialAndAffiliateSection';
+import {
+  AffiliateShowcase,
+  EditorialGuideSection,
+} from './components/EditorialAndAffiliateSection';
 import { ReplySceneIllustration } from './components/ReplySceneIllustration';
 import { SavedLibrarySection } from './components/SavedLibrarySection';
 import {
@@ -893,17 +895,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Dedicated Media.net Ad Slot 1 (Zero CLS, hidden on print) */}
-        <div className="my-10">
-          <AdSlot
-            slotId="replycue-medianet-top-leaderboard"
-            placementLabel="Media.net Responsive Ad Slot — Primary Content Break"
-            minHeightClass="min-h-[110px]"
-          />
-        </div>
+        {/* Optimal Affiliate Placement: right below the reply generator */}
+        <div className="my-10 space-y-10">
+          <AffiliateShowcase locale={locale} />
 
-        {/* Saved Library & Local JSON Persistence */}
-        <div className="space-y-10">
           <SavedLibrarySection
             locale={locale}
             savedReplies={savedReplies}
@@ -930,15 +925,7 @@ export default function App() {
             onPrintSelected={handlePrint}
           />
 
-          {/* Contextual Affiliate + Editorial SEO Guide + FAQ */}
-          <EditorialAndAffiliateSection locale={locale} />
-
-          {/* Dedicated Media.net Ad Slot 2 (Bottom Footer Placement, Zero CLS, hidden on print) */}
-          <AdSlot
-            slotId="replycue-medianet-bottom-banner"
-            placementLabel="Media.net Responsive Ad Slot — Footer Placement"
-            minHeightClass="min-h-[110px]"
-          />
+          <EditorialGuideSection locale={locale} />
         </div>
 
         {/* Printable Sheet (@media print only) */}

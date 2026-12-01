@@ -72,12 +72,12 @@ export interface UiLocaleStrings {
     title: string;
     subtitle: string;
     disclosure: string;
+    priceNote: string;
     ctaLabel: string;
     items: Array<{
       title: string;
       category: string;
       description: string;
-      href: string;
     }>;
   };
   editorialSection: {
